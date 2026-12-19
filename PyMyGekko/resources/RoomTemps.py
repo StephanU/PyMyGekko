@@ -50,6 +50,12 @@ class RoomTemp(Entity):
         await self._value_accessor.set_target_temperature(self, target_temperature)
 
     @property
+    def valve_opening_level(self) -> float | None:
+        """Returns the current valve opening level in percent"""
+        value = self._value_accessor.get_value(self, "valveOpeningLevel")
+        return float(value) if value is not None and value != "" else None
+
+    @property
     def humidity(self) -> float | None:
         """Returns the current humidity"""
         value = self._value_accessor.get_value(self, "relativeHumidityLevel")

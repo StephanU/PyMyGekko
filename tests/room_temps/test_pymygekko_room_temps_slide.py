@@ -75,6 +75,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[3].name == "Schlafzimmer"
         assert roomTemps[3].current_temperature == 21.95000076293945
         assert roomTemps[3].target_temperature == 22.00
+        assert roomTemps[3].valve_opening_level == 1.12
         assert roomTemps[3].working_mode == RoomTempsMode.REDUCED
         assert roomTemps[3].humidity is None
         assert len(roomTemps[3].supported_features) == 1

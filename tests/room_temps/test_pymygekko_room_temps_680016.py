@@ -47,6 +47,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[0].entity_id == "item0"
         assert roomTemps[0].name == "WohnenKüche"
         assert roomTemps[0].target_temperature == 21.3
+        assert roomTemps[0].valve_opening_level == 20.54
         assert roomTemps[0].working_mode == RoomTempsMode.COMFORT
         assert len(roomTemps[0].supported_features) == 1
         assert RoomTempsFeature.TARGET_TEMPERATURE in roomTemps[0].supported_features
@@ -54,6 +55,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[1].entity_id == "item1"
         assert roomTemps[1].name == "Speisekammer"
         assert roomTemps[1].target_temperature == 18.00
+        assert roomTemps[1].valve_opening_level == 0.0
         assert roomTemps[1].working_mode == RoomTempsMode.COMFORT
         assert len(roomTemps[1].supported_features) == 1
         assert RoomTempsFeature.TARGET_TEMPERATURE in roomTemps[1].supported_features
@@ -70,6 +72,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[3].entity_id == "item3"
         assert roomTemps[3].name == "WC EG"
         assert roomTemps[3].target_temperature == 22.00
+        assert roomTemps[3].valve_opening_level == 100.0
         assert roomTemps[3].working_mode == RoomTempsMode.COMFORT
         assert len(roomTemps[3].supported_features) == 1
         assert RoomTempsFeature.TARGET_TEMPERATURE in roomTemps[3].supported_features

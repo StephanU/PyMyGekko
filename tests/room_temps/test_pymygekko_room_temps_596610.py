@@ -47,6 +47,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[0].entity_id == "item0"
         assert roomTemps[0].name == "WZ"
         assert roomTemps[0].target_temperature == 22.00
+        assert roomTemps[0].valve_opening_level == 0.0
         assert roomTemps[0].working_mode == RoomTempsMode.COMFORT
         assert roomTemps[0].humidity == 33.1
         assert len(roomTemps[0].supported_features) == 2
@@ -101,6 +102,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[6].entity_id == "item6"
         assert roomTemps[6].name == "Kind 2"
         assert roomTemps[6].target_temperature == 21.50
+        assert roomTemps[6].valve_opening_level == 4.48
         assert roomTemps[6].working_mode == RoomTempsMode.REDUCED
         assert roomTemps[6].humidity == 33.5
         assert len(roomTemps[6].supported_features) == 2
@@ -110,6 +112,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[7].entity_id == "item7"
         assert roomTemps[7].name == "Bad OG"
         assert roomTemps[7].target_temperature == 21.00
+        assert roomTemps[7].valve_opening_level == 38.98
         assert roomTemps[7].working_mode == RoomTempsMode.REDUCED
         assert roomTemps[7].humidity == 38.6
         assert len(roomTemps[7].supported_features) == 2

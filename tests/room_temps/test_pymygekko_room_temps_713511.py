@@ -83,6 +83,7 @@ async def test_get_room_temps(mock_server):
         assert roomTemps[4].entity_id == "item4"
         assert roomTemps[4].name == "Gästezimmer RT"
         assert roomTemps[4].target_temperature == 20.5
+        assert roomTemps[4].valve_opening_level == 0.44
         assert roomTemps[4].working_mode == RoomTempsMode.COMFORT
         assert len(roomTemps[4].supported_features) == 1
         assert RoomTempsFeature.TARGET_TEMPERATURE in roomTemps[4].supported_features
